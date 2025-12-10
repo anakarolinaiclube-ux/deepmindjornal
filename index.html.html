@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The DeepMind Gazette | Edição Especial</title>
+    
+    <!-- Google Fonts: Serifadas e Typewriter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        headline: ['"Playfair Display"', 'serif'],
+                        body: ['"Lora"', 'serif'],
+                        mono: ['"Courier Prime"', 'monospace'],
+                    },
+                    colors: {
+                        paper: {
+                            100: '#fdfbf7',
+                            200: '#f4ecd8', // Cor base do papel
+                            300: '#e3d5b8', // Bordas escuras
+                        },
+                        ink: {
+                            900: '#1a1a1a', // Preto quase puro
+                            800: '#2c2925', // Cinza chumbo (texto)
+                            red: '#8a0303', // Vermelho editorial
+                        }
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    },
+                    boxShadow: {
+                        'paper': '5px 5px 15px rgba(0,0,0,0.1), -1px -1px 2px rgba(255,255,255,0.5)',
+                        'ink': '2px 2px 0px rgba(0,0,0,0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f0e6d2; /* Fallback */
+            color: #2c2925;
+        }
+        
+        /* Textura de Papel Granulado via CSS */
+        .bg-grain {
+            background-color: #f4ecd8;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        /* Estilo de Texto Justificado de Jornal */
+        .newspaper-col {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Linhas Divisórias Clássicas */
+        .separator-double {
+            border-top: 3px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+            height: 6px;
+            margin: 1.5rem 0;
+        }
+        
+        .separator-single {
+            border-top: 1px solid #1a1a1a;
+            margin: 1rem 0;
+        }
+
+        /* Drop Cap (Primeira Letra Gigante) */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            line-height: 0.8;
+            padding-right: 12px;
+            padding-top: 4px;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        /* Efeito de Desenho a Tinta no SVG */
+        .ink-stroke {
+            stroke: #1a1a1a;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: ink-draw 8s linear infinite;
+        }
+        
+        @keyframes ink-draw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Estilo de Cupom Recortado */
+        .coupon-border {
+            border: 2px dashed #1a1a1a;
+            position: relative;
+        }
+        
+        .coupon-cut {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #f4ecd8; /* Mesma cor do fundo */
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Classes Utilitárias */
+        .vintage-btn {
+            background: #1a1a1a;
+            color: #f4ecd8;
+            font-family: 'Courier Prime', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #1a1a1a;
+            transition: all 0.2s;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+        .vintage-btn:hover {
+            background: #8a0303;
+            border-color: #8a0303;
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-grain font-body antialiased min-h-screen border-t-8 border-ink-900">
+
+    <!-- WRAPPER PRINCIPAL (O JORNAL) -->
+    <div class="max-w-5xl mx-auto p-4 sm:p-8 my-8 bg-paper-100 shadow-paper border border-paper-300">
+
+        <!-- CABEÇALHO (MASTHEAD) -->
+        <header class="text-center mb-8">
+            <div class="flex justify-between items-center border-b border-ink-900 pb-2 mb-4 font-mono text-xs sm:text-sm uppercase tracking-wider text-ink-800">
+                <span>Vol. XXVII, No. 4</span>
+                <span>São Paulo, Terça-feira</span>
+                <span>Preço: Acessível</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-headline font-black text-ink-900 tracking-tight leading-none mb-2 uppercase">
+                The Neural Gazette
+            </h1>
+            
+            <div class="separator-double"></div>
+            
+            <div class="flex justify-center gap-8 font-headline italic text-ink-800 text-lg">
+                <span>Ciência</span>
+                <span>•</span>
+                <span>Bem-estar</span>
+                <span>•</span>
+                <span>Segredos</span>
+            </div>
+            
+            <div class="border-b-2 border-ink-900 mt-4 mb-8"></div>
+        </header>
+
+        <!-- MANCHETE PRINCIPAL (HERO) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            
+            <!-- Coluna Principal (Texto) -->
+            <div class="lg:col-span-8">
+                <span class="inline-block bg-ink-900 text-paper-200 px-2 py-1 font-mono text-xs font-bold mb-3 uppercase">Edição Extraordinária</span>
+                
+                <h2 class="text-4xl md:text-6xl font-headline font-bold text-ink-900 leading-tight mb-6">
+                    NOVO MÉTODO FAZ SEU CÉREBRO "ESQUECER" OS VÍCIOS SOZINHO
+                </h2>
+                
+                <h3 class="text-xl md:text-2xl font-headline italic text-ink-800 mb-6 border-l-4 border-ink-red pl-4">
+                    Descubra como acabar com maus hábitos e ansiedade sem sofrer e sem precisar lutar contra sua própria vontade.
+                </h3>
+
+                <div class="columns-1 md:columns-2 gap-8 text-ink-800 newspaper-col">
+                    <p class="drop-cap mb-4">
+                        Pare de brigar com sua cabeça. Cientistas descobriram um jeito de "reprogramar" a parte profunda da sua mente. Eles dizem que é possível eliminar vícios, medos e nervosismo sem fazer força, apenas "trocando o disco" do cérebro.
+                    </p>
+                    <p class="mb-4">
+                        O método, chamado de "DeepMind", usa sons especiais que acalmam a mente e mudam o que você sente, deixando o cérebro mais flexível para mudanças. 
+                    </p>
+                    <p class="mb-4 font-bold text-ink-900">
+                        "Tentar parar um vício na força bruta é como tentar segurar um trem com uma folha de papel: não funciona", explica o Dr. Schultz.
+                    </p>
+                    <p class="mb-4">
+                        Mais de 12.000 pessoas comuns já testaram e disseram que funcionou rápido. Os resultados impressionam até quem não acreditava.
+                    </p>
+                </div>
+
+                <div class="mt-8 p-6 border-2 border-ink-900 bg-paper-200 text-center">
+                    <p class="font-headline font-bold text-xl mb-4">Quer ver como funciona com você?</p>
+                    <!-- BOTÃO HERO -->
+                    <a href="#checkout" class="inline-block vintage-btn px-8 py-3 text-lg">
+                        LER O PASSO A PASSO
+                    </a>
+                </div>
+            </div>
+
+            <!-- Coluna Lateral (Imagem/Gráfico) -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- FIGURA 1 -->
+                <div class="border border-ink-900 p-2 bg-white">
+                    <div class="relative w-full h-64 bg-paper-100 flex items-center justify-center overflow-hidden border border-ink-800">
+                        <!-- SVG Cérebro Estilo Sketch -->
+                        <svg viewBox="0 0 24 24" class="w-48 h-48 text-ink-900" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <path class="ink-stroke" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                            <path class="ink-stroke" d="M12 4c-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8-3.59-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" style="animation-delay: 0.5s"/>
+                            <!-- Linhas de anotação -->
+                            <line x1="12" y1="12" x2="20" y2="8" stroke="black" stroke-width="0.5" />
+                            <circle cx="20" cy="8" r="1" fill="black" />
+                        </svg>
+                        <div class="absolute bottom-2 right-2 font-mono text-xs bg-white px-1 border border-black">Fig. A</div>
+                    </div>
+                    <p class="font-mono text-xs mt-2 text-center text-ink-800">FIG 1. Ilustração de como a mente se "acende" durante o processo.</p>
+                </div>
+
+                <!-- BOX LATERAL (Callout) -->
+                <div class="border-t-4 border-ink-900 pt-4">
+                    <h4 class="font-headline font-bold text-xl uppercase mb-2 text-ink-red">A Verdade Simples</h4>
+                    <p class="text-sm font-body leading-relaxed text-ink-800">
+                        95% do que você faz é no automático. Seu cérebro é como um robô que repete hábitos. Conversar não resolve. Você precisa de uma chave-mestra para desligar o robô.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-double"></div>
+
+        <!-- SEÇÃO: O MECANISMO (Editorial) -->
+        <section id="metodo" class="py-8">
+            <h2 class="text-center font-headline font-bold text-3xl mb-8 uppercase tracking-widest border-b border-ink-900 inline-block mx-auto pb-1">Como Funciona</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 divide-x divide-ink-900/20">
+                <!-- Passo 1 -->
+                <div class="px-4 text-center">
+                    <span class="block text-6xl font-headline font-black text-ink-red/20 -mb-8 relative z-0">I</span>
+                    <h4 class="relative z-10 font-headline font-bold text-xl mb-3 mt-4">1. O Mapa</h4>
+                    <p class="font-body text-sm text-ink-800 leading-relaxed">
+                        Você conta para o sistema o que te atrapalha hoje. Seja sincero. O sistema entende seus gatilhos mentais.
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="px-4 text-center">
+                    <span class="block text-6xl font-headline font-black text-ink-red/20 -mb-8 relative z-0">II</span>
+                    <h4 class="relative z-10 font-headline font-bold text-xl mb-3 mt-4">2. O Som</h4>
+                    <p class="font-body text-sm text-ink-800 leading-relaxed">
+                        Você ouve um áudio especial que relaxa a parte "teimosa" do seu cérebro. É como um sono acordado, muito tranquilo.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="px-4 text-center">
+                    <span class="block text-6xl font-headline font-black text-ink-red/20 -mb-8 relative z-0">III</span>
+                    <h4 class="relative z-10 font-headline font-bold text-xl mb-3 mt-4">3. A Liberdade</h4>
+                    <p class="font-body text-sm text-ink-800 leading-relaxed">
+                        A vontade ruim simplesmente some. Você acorda se sentindo livre, sem aquela "fissura" ou ansiedade de antes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: BENEFÍCIOS (Lista Classificada) -->
+        <section class="bg-ink-900 text-paper-200 p-8 my-12 relative overflow-hidden">
+            <!-- Textura de ruído sutil no fundo escuro -->
+            <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png')"></div>
+            
+            <div class="relative z-10">
+                <h3 class="text-center font-headline font-bold text-3xl text-paper-100 mb-8 border-b border-paper-300/30 pb-4">
+                    POR QUE FUNCIONA TÃO BEM?
+                </h3>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-sm">
+                    <div class="border border-paper-300/30 p-4 hover:bg-white/5 transition">
+                        <strong class="block text-lg mb-2 text-ink-red">★ Rápido</strong>
+                        Você sente a diferença logo nas primeiras vezes que ouve.
+                    </div>
+                    <div class="border border-paper-300/30 p-4 hover:bg-white/5 transition">
+                        <strong class="block text-lg mb-2 text-ink-red">★ Comprovado</strong>
+                        Usa ciência real sobre como o cérebro muda e aprende.
+                    </div>
+                    <div class="border border-paper-300/30 p-4 hover:bg-white/5 transition">
+                        <strong class="block text-lg mb-2 text-ink-red">★ Discreto</strong>
+                        Sem consultórios. Você faz tudo no conforto da sua casa.
+                    </div>
+                    <div class="border border-paper-300/30 p-4 hover:bg-white/5 transition">
+                        <strong class="block text-lg mb-2 text-ink-red">★ Barato</strong>
+                        Custa muito menos que uma única consulta de terapia.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: PREÇO (Estilo Anúncio de Jornal/Cupom) -->
+        <section id="checkout" class="py-8 flex justify-center">
+            <div class="max-w-2xl w-full coupon-border p-8 bg-paper-100 shadow-paper">
+                <!-- Marca de tesoura -->
+                <div class="absolute -left-3 top-1/2 transform -translate-y-1/2 -rotate-90 text-ink-900 text-xl">✂</div>
+
+                <div class="text-center border-4 border-double border-ink-900 p-6">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest mb-2">Oferta Relâmpago</p>
+                    <h2 class="font-headline font-black text-4xl sm:text-5xl text-ink-900 mb-2">ACESSO VITALÍCIO</h2>
+                    
+                    <div class="flex justify-center items-baseline gap-4 my-6 font-headline">
+                        <span class="text-ink-800/50 line-through text-2xl">R$ 87</span>
+                        <span class="text-ink-red font-bold text-6xl">R$ 19</span>
+                    </div>
+
+                    <ul class="text-left font-body text-sm text-ink-800 space-y-2 mb-8 max-w-xs mx-auto list-disc pl-4">
+                        <li>Pode usar quantas vezes quiser</li>
+                        <li>Receba atualizações de graça</li>
+                        <li>Garantia total: não gostou, devolvemos</li>
+                    </ul>
+
+                    <a href="https://seu-link-do-checkout.com" class="block w-full vintage-btn py-4 text-xl font-bold">
+                        QUERO COMEÇAR AGORA
+                    </a>
+
+                    <p class="font-mono text-[10px] mt-4 text-ink-800/70">
+                        *Você tem 7 dias para testar. Se não funcionar, devolvemos seu dinheiro. Risco zero.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: FAQ (Cartas ao Editor) -->
+        <section class="mt-12 pt-8 border-t border-ink-900">
+            <h3 class="font-headline font-bold text-2xl mb-6 flex items-center">
+                <span class="bg-ink-900 text-paper-200 px-2 py-1 mr-3 text-lg">DÚVIDAS</span>
+                Perguntas dos Leitores
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8 font-body text-sm">
+                <div class="bg-white p-6 border border-ink-300 shadow-sm">
+                    <p class="font-bold italic mb-2">"É perigoso mexer com a mente assim?"</p>
+                    <p class="text-ink-800">
+                        — Não, fique tranquilo. O DeepMind™ apenas ajuda você a relaxar profundamente, onde você continua no controle, mas sua mente aceita melhor as mudanças positivas.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 border border-ink-300 shadow-sm">
+                    <p class="font-bold italic mb-2">"Eu sou desconfiado, vai funcionar?"</p>
+                    <p class="text-ink-800">
+                        — Sim! Na verdade, funciona até melhor se você for cético. Pessoas assim costumam ser inteligentes e focadas, o que ajuda a entrar no estado de relaxamento necessário.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="mt-16 pt-8 border-t-4 border-double border-ink-900 text-center font-mono text-xs text-ink-800">
+            <p class="mb-4 uppercase tracking-widest">DeepMind Arquitetura Neural © 2024</p>
+            <p>Distribuído Digitalmente.</p>
+            <p class="mt-2 opacity-60">Todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
